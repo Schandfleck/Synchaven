@@ -4,6 +4,7 @@
  */
 import { api } from '@/api/client'
 import { browserTimeZone } from './date'
+import { isIos, isStandalone } from './standalone'
 
 export type PushState =
   /** Browser doesn't support Web Push */
@@ -18,15 +19,6 @@ export type PushState =
   | 'on'
 
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
-
-/** iPhone/iPad (iPadOS reports itself as a Mac, but with a touch screen) */
-const isIos = () =>
-  /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-
-/** Opened from the home screen instead of in Safari */
-const isStandalone = () =>
-  window.matchMedia('(display-mode: standalone)').matches ||
-  (navigator as Navigator & { standalone?: boolean }).standalone === true
 
 /** Registers the service worker (on app start). */
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {

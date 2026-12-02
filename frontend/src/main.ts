@@ -12,6 +12,7 @@ import { setUnauthorizedHandler } from './api/client'
 import { useAuthStore } from './stores/auth'
 import { startDynamicFavicon } from './utils/favicon'
 import { refreshPush, registerServiceWorker } from './utils/push'
+import { disableZoomWhenInstalled } from './utils/standalone'
 import './styles.css'
 
 const app = createApp(App)
@@ -25,6 +26,7 @@ setUnauthorizedHandler(() => {
   router.push({ name: 'login' })
 })
 
+disableZoomWhenInstalled()
 app.mount('#app')
 startDynamicFavicon()
 // Service worker for Web Push reminders; an existing subscription is assigned to the signed-in account
